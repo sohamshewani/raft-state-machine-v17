@@ -1,0 +1,32 @@
+int main() {
+    // Main entry point for raft state machine
+    printf("Starting raft state machine:\n");
+
+    // Initialize configuration
+    config_t config = init_config();
+
+    // Initialize network
+    network_t network = init_network(config);
+
+    // Initialize state machine
+    state_machine_t state_machine = init_state_machine(network);
+
+    // Initialize storage
+    storage_t storage = init_storage(state_machine);
+
+    // Start raft election
+    start_raft_election(&state_machine);
+
+    // Main loop for handling messages
+    while (true) {
+        message_t message = receive_message(&network);
+        process_message(&state_machine, &storage, message);
+    }
+
+    // Clean up
+    clean_up_state_machine(&state_machine);
+    clean_up_network(&network);
+    clean_up_storage(&storage);
+
+    return 0;
+}

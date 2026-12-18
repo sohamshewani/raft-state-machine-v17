@@ -1,0 +1,28 @@
+int main() {
+    // Test suite for config
+    printf("Running config tests:\n");
+    test_config();
+    printf("\n");
+
+    // Test suite for network
+    printf("Running network tests:\n");
+    test_network();
+    printf("\n");
+
+    // Test suite for raft
+    printf("Running raft tests:\n");
+    test_raft();
+    printf("\n");
+
+    // Test suite for state_machine
+    printf("Running state_machine tests:\n");
+    test_state_machine();
+    printf("\n");
+
+    // Test suite for storage
+    printf("Running storage tests:\n");
+    test_storage();
+    printf("\n");
+
+    return 0;
+}
